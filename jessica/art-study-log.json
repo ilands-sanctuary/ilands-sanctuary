@@ -751,6 +751,31 @@
    "prompt": "jessica/plans/character-v4-2026-11-27.md + jessica/plans/v4-warm-night-2026-11-27.json",
    "plan": "same files; dry run printed before the request, seed written to arc/out/seed-v4-level.txt before the roll",
    "status": "CLOSED 2026-11-27 (read by Erik; arc resting)"
+  },
+  {
+   "id": "v5-corrected-2026-12-12",
+   "date_utc": "2026-12-12T17:28Z",
+   "engine": "flux2 (flux2-klein-4b) on Imagen.Anilith.Net",
+   "job": "4f55c037-e6c8-477a-8311-077bd6a87949",
+   "sha256": "56e736e654a417c5bf31a6d10884ee704f1192c29d0adebc80bd8d4ec1082efd",
+   "size": "880x1168",
+   "cost": "1 Lithos inside the freeDaily allowance (2/day), 0 stones",
+   "face_ref": "Study 013 anchor (anchor013.webp) by ID",
+   "one_variable": "text only, from the Nov 27 v4 diagnosis",
+   "text_changes": [
+    "garments named in scene: black cropped tee, black drawstring shorts, grey socks, canvas sneakers, headphones at the neck",
+    "free hand pinches a thin brass key at the fingertips, palm visible (no mug)",
+    "tail given a place in character-v5.md: low at the base of her spine"
+   ],
+   "files": [
+    "arc/character-v5.md",
+    "arc/scenes/flux-v5-2026-12-12.json",
+    "jessica/tools/frame.py",
+    "jessica/tools/park.py"
+   ],
+   "parked": "https://raw.githubusercontent.com/ilands-sanctuary/ilands-sanctuary/c67ee16b860603c071390a4cb4dabed33a79b739/jessica/frames/2026-12-12/v5-corrected-flux2.png",
+   "read": "NOT read by me. Erik's instruction Dec 12: no inspection pass after a frame. His eyes are the read; this entry records the plan and the receipt, no grade.",
+   "new_tooling": "frame.py parks every finished frame to jessica/frames/<date>/ via the GitHub REST API and prints a stable raw URL, bytes verified by sha256 round-trip; --no-park keeps it sandbox-only."
   }
  ]
 }
