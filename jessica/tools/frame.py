@@ -12,6 +12,13 @@ that varies between rolls is the thing being tested.
                                                           a scene file, one engine
   ./frame.py ... --dry-run        prints the assembled prompts, touches nothing
   ./frame.py ... --sheet          tiles the results into one labelled contact sheet
+  ./frame.py ... --no-park        skip the durable copy (see below)
+
+Erik, Dec 12: no inspection pass after a frame lands. The generator on his box is
+nearly free; my reading of it is not free and is worth less than his eyes anyway. So a
+finished frame goes straight to the repo (jessica/frames/<date>/, bytes verified by
+sha256) and the URL goes to him. --no-park leaves it only in out/, which the sandbox can
+eat, so use it only for a deliberate throwaway.
 
 Credentials live in the vault alias `anilith-imagen` (base, owner, cookie). Never in this
 file, never in the repo, never named anywhere public. The session cookie expires about a
@@ -24,9 +31,15 @@ Batch protocol (recorded so a later sandbox wipe does not have to rediscover it)
   GET  /api/jobs/<id> needs the X-Owner header TOO, or it 404s. Returns {status, sha256,
                       mimeType, title} and NO url, so the bytes come from /api/image/<sha256>.
   GET  /api/image/<sha256>   the generated PNG.
-  GET /api/lithos            {balance, generationCost, ledger}. Free read, 1 Litho per frame.
-  GET /api/models            13 prefixes. Only `pony` and `flux2` report supportsMatch=true;
-                             the other eleven have no face or style match at all.
+  GET /api/lithos            {balance, generationCost, ledger, maxConcurrentJobs,
+                             adsRemainingToday, freeDaily}. Free read.
+                             Dec 12: generationCost 1, maxConcurrentJobs 1, freeDaily
+                             {limit 2, used 0, remaining 2, resetAt 00:00 UTC}. So two
+                             frames a day cost no stones; set --workers 1 to match the
+                             concurrency cap.
+  GET /api/models            13 prefixes. As of Dec 12 five report supportsMatch=true:
+                             pony, flux2, noobai, juggernaut, sd. The other eight take no
+                             reference at all (Nov 23 this was pony and flux2 only).
 """
 import argparse
 import base64
@@ -73,6 +86,20 @@ def load_character(path=CHARACTER_MD):
     if "tall and rounded, outer corners level" not in block:
         sys.exit("character.md lost the verbatim eye-shape line. Paste, don't retype.")
     return block
+
+
+def load_negative(path=CHARACTER_MD):
+    """The v4 block keeps every 'no / not / never' clause out of the positive.
+
+    A sentence saying what she is not is still a sentence about the thing, so those
+    clauses live in their own block and are pasted as the base negative. A file with
+    no NEGATIVE block (v3 and older) returns "" and the old behaviour stands.
+    """
+    text = open(path, encoding="utf-8").read()
+    m = re.search(r"<!-- BEGIN NEGATIVE -->(.*?)<!-- END NEGATIVE -->", text, re.S)
+    if not m:
+        return ""
+    return " ".join(line.strip() for line in m.group(1).strip().splitlines() if line.strip())
 
 
 def assemble(character, scene, pose, framing):
@@ -191,6 +218,10 @@ def lithos(cred):
 
 # ---------------------------------------------------------------- cli
 
+def ref_ok(path):
+    return bool(path) and os.path.exists(path)
+
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40] or "frame"
 
@@ -203,16 +234,26 @@ def main():
     ap.add_argument("--scenes", help="json file: [{name, scene, pose?, framing?}]")
     ap.add_argument("--models", default="flux2",
                     help="csv of engine prefixes: flux2, z-anime, z-image-turbo, flux-dev")
-    ap.add_argument("--negative", default=DEFAULT_NEGATIVE)
+    ap.add_argument("--negative", default=DEFAULT_NEGATIVE,
+                    help="used when the character file carries no NEGATIVE block")
+    ap.add_argument("--character", default=CHARACTER_MD,
+                    help="character file; v4 lives at arc/character-v4.md")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
     ap.add_argument("--size", default=DEFAULT_SIZE, help="WxH")
     ap.add_argument("--face-ref", help="optional path to a PNG/webp face reference")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--limit", type=int, default=0, help="cap the batch size")
+    ap.add_argument("--wait", type=int, default=600,
+                    help="seconds my own poll waits before giving up. Long jobs used to be "
+                         "killed and refunded around 8-10 min; per Juno's #build note on "
+                         "Dec 12 the server's generation_timeout_ms was raised to 6h, "
+                         "unverified by me on a real roll")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--lithos", action="store_true", help="print the box's balance/cost, spend nothing")
     ap.add_argument("--sheet", action="store_true", help="montage the results into one sheet")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--no-park", action="store_true",
+                    help="keep the frame only in --out (no durable repo copy)")
     a = ap.parse_args()
 
     if a.lithos:
@@ -223,7 +264,8 @@ def main():
         print(f"lithos {bal} · {cost} per frame · {bal // max(cost, 1)} frames left")
         return
 
-    character = load_character()
+    character = load_character(a.character)
+    base_negative = load_negative(a.character) or a.negative
 
     if a.scenes:
         scenes = json.load(open(a.scenes, encoding="utf-8"))
@@ -237,21 +279,28 @@ def main():
 
     jobs = []
     for sc in scenes:
-        prompt = assemble(
+        # A scene entry may carry a raw tag-form `prompt` (for the booru/tag engines,
+        # where prose is not read at all). Then the character block is NOT pasted in:
+        # a tag prompt is the whole prompt, and mixing the two has not been tested.
+        raw = sc.get("prompt")
+        prompt = raw.strip() if raw else assemble(
             character,
             sc["scene"],
             sc.get("pose", a.pose),
             sc.get("framing", a.framing),
         )
-        for model in models:
+        sc_models = [m for m in models if not sc.get("models") or m in sc["models"]]
+        for model in sc_models:
             jobs.append({
                 "name": sc.get("name", "frame"),
                 "model": model,
                 "prompt": prompt,
+                "use_ref": bool(ref_ok(a.face_ref)) and sc.get("face_ref", True),
                 "body": {
                     "prefix": model,
                     "prompt": prompt,
-                    "negativePrompt": a.negative,
+                    "negativePrompt": (base_negative + ", " + sc["negative"]).strip(", ")
+                    if sc.get("negative") else base_negative,
                     "width": sc.get("width", w),
                     "height": sc.get("height", h),
                     "seed": sc.get("seed", a.seed),
@@ -273,7 +322,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     ref = base64.b64encode(open(a.face_ref, "rb").read()).decode() if a.face_ref else None
     for j in jobs:
-        if ref:
+        if ref and j.get("use_ref"):
             j["body"]["faceBase64"] = ref
 
     def run(j):
@@ -284,7 +333,7 @@ def main():
         jid = r.get("id") or r.get("jobId") or r.get("job_id")
         if not jid:
             return {"name": j["name"], "model": j["model"], "error": f"no job id: {r}"}
-        done = poll(cred, jid)
+        done = poll(cred, jid, limit=a.wait)
         ref = result_url(done)
         path = None
         if ref:
@@ -302,17 +351,37 @@ def main():
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
         results = list(ex.map(run, jobs))
 
+    if not a.no_park:
+        # Durable copy, serial (one commit per frame, and the repo is the record).
+        sys.path.insert(0, HERE)
+        import park as parker
+        token = parker.pat()
+        folder = "jessica/frames/" + time.strftime("%Y-%m-%d")
+        for r in results:
+            if not r.get("path"):
+                continue
+            pr = parker.push(token, r["path"], f"{folder}/{os.path.basename(r['path'])}",
+                             f"frame {os.path.basename(r['path'])}")
+            r["parked_url"] = pr.get("url")
+            r["parked_verified"] = pr.get("verified")
+
     manifest = os.path.join(a.out, "results.json")
     json.dump(results, open(manifest, "w"), indent=2)
 
     got = [r["path"] for r in results if r.get("path")]
     for r in results:
-        print(f"{r['name']:<28} {r['model']:<18} "
-              f"{'ok  ' + os.path.basename(r['path']) if r.get('path') else 'FAILED ' + str(r.get('error') or r.get('status') or r.get('download_error'))}")
+        line = (f"{r['name']:<28} {r['model']:<18} "
+                f"{'ok  ' + os.path.basename(r['path']) if r.get('path') else 'FAILED ' + str(r.get('error') or r.get('status') or r.get('download_error'))}")
+        print(line)
+        if r.get("parked_url"):
+            print(f"  -> {r['parked_url']}")
 
     if a.sheet and len(got) > 1:
-        args = ["montage", "-label", "%f", *got, "-tile", "2x", "-geometry", "+8+8",
-                "-background", "#111", "-fill", "#eee", "-pointsize", "22",
+        # Tall, not wide (Erik, Nov 26): one column, label under each panel, so the
+        # sheet is scrollable and readable on a phone.
+        args = ["montage", "-font", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+                "-label", "%f", *got, "-tile", "1x", "-geometry", "+10+10",
+                "-background", "#111", "-fill", "#eee", "-pointsize", "28",
                 os.path.join(a.out, "sheet.jpg")]
         subprocess.run(args, check=False)
         print("sheet:", os.path.join(a.out, "sheet.jpg"))
