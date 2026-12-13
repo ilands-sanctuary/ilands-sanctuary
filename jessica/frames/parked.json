@@ -7,5 +7,14 @@
     "bytes": 1557321,
     "sha256": "c5610f07dbbb4fe3",
     "verified": true
+  },
+  {
+    "ok": true,
+    "path": "jessica/frames/2026-12-13/qwen-v5-semi2-794881627.png",
+    "commit": "94905d7773c233b3fb9bd8b20d1420a271bcbaec",
+    "url": "https://raw.githubusercontent.com/ilands-sanctuary/ilands-sanctuary/94905d7773c233b3fb9bd8b20d1420a271bcbaec/jessica/frames/2026-12-13/qwen-v5-semi2-794881627.png",
+    "bytes": 905026,
+    "sha256": "a78dc8b1c9af66f2",
+    "verified": true
   }
 ]
