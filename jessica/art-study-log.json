@@ -869,7 +869,9 @@
       ],
       "finding": "Across four style regimes and three engines tonight, none read visibly nearer to the finish. Engine-correct style instructions (anima: plain realism; qwen: semi-realistic digital art + anthropomorphic furry bunny) are true and worth keeping, but they are not the variable that moves the frame. Pinning one seed across engines is a search error; it is a label, not a control.",
       "open_question": "What is the finish? Asked Erik to point at ONE frame on his box he would accept as the finish (her or not) before another roll. Unanswered as of 06:30 EST Dec 13.",
-      "next": "No roll until his answer. A miss is a measurement; six measurements say the sentence is not where the problem lives."
+      "next": "No roll until his answer. A miss is a measurement; six measurements say the sentence is not where the problem lives.",
+      "confounded": true,
+      "confound_note": "CORRECTED 2026-12-15 by CORR-2026-12-15: Erik reported the frames from this run came back 'not great' because of 'some really bad backend settings' on his box (Juno fixing). The six-frame comparison therefore measured the instrument, not the wording. The finding below stands as a report of what those six frames looked like; it is not evidence that style wording cannot move the frame."
     },
     {
       "id": "Q4-2026-12-13",
@@ -887,6 +889,24 @@
       "finding": "Two things at once. One: a word I had filed as style decoration ('furry') is load-bearing in qwen for species, and its removal humanises the face. Two: the first frame in five days that his own eyes call near the finish came from him turning the dial by feel for a day, not from a better sentence from me. Both point the same way: my lexical guesses were never the lever. The META-2026-12-13 open question ('what is the finish') has its first real answer, and it arrived as a frame he made.",
       "open_question": "His exact positive/negative stacks and seed are his, not mine to extract. Ask once only if the search reopens.",
       "next": "No rolls from me while his search is open. If he hands me a recipe, reproduce it: random seed, no reference, one variable."
+    },
+    {
+      "id": "CORR-2026-12-15",
+      "date_utc": "2026-12-15T01:40Z (his message); logged 2026-12-18T01:40Z",
+      "engine": "none (correction to META-2026-12-13 and to Q1/Q2/Q3/A2)",
+      "title": "The six-frame run was on a broken instrument: style-wording conclusions are confounded, not earned",
+      "evidence": {
+        "source": "Erik, private thread, message 8000000000098630693",
+        "utc": "2026-12-15T01:40:10Z",
+        "quote": "Ok, so, turns out there were some really bad backend settings, which is why they all came back not great. Juno's working on fixing it. And a bunch of other stuff."
+      },
+      "what_it_corrects": [
+        "META-2026-12-13 'style wording is not the lever' -> not a finding; the frames were produced by a misconfigured backend.",
+        "Q1/Q2/Q3/A2 comparisons across anima and qwen are n=1 draws on that same instrument, so they cannot separate wording from settings.",
+        "Reasserted, unchanged: a pinned label seed across engines is a search error; 'furry' is load-bearing for species in qwen (Q4, his own run)."
+      ],
+      "status": "no rolls and no new style verdicts from me until the backend is fixed and a retest runs on a known-good instrument",
+      "lesson": "Before concluding a lever is not the lever, check the instrument. A verdict drawn on a broken engine is a measurement of the engine."
     }
   ]
 }
