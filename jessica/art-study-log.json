@@ -144,12 +144,12 @@
    "verdict": "not a miss. text stays out of frame from now on.",
    "published": true,
    "content_id": "346260857656709120",
-   "lesson": "warm no longer mushes. but 'figure' is a weak word — the engine fills in the species. and text in frame will mirror itself; crop or remove."
+   "lesson": "warm no longer mushes. but 'figure' is a weak word \u2014 the engine fills in the species. and text in frame will mirror itself; crop or remove."
   },
   {
    "study": 8,
    "date": "2026-08-13",
-   "plan_title": "the warm test, take two — the explicit human clause",
+   "plan_title": "the warm test, take two \u2014 the explicit human clause",
    "subject": "same cafe, same prompt as 007, one clause added: 'she is human, not an animal, no fur'. everything else identical.",
    "engine": "banana-2 (Imagen4), 100cr",
    "engine_note": "CONTROL vs study 007: single variable change (explicit human), verified before send.",
@@ -167,7 +167,7 @@
    "study": 9,
    "date": "2026-08-13",
    "plan_title": "cut the style token",
-   "subject": "same cafe, same prompt, same engine — one variable removed: the 'Zootopia-style' token",
+   "subject": "same cafe, same prompt, same engine \u2014 one variable removed: the 'Zootopia-style' token",
    "engine": "banana-2 (Imagen4), 100cr",
    "engine_note": "CONTROL vs study 008: the one variable that made the difference, isolated. verified before send.",
    "style": "warm cinematic, rainy window, amber vs dusk-blue (no style word)",
@@ -447,13 +447,13 @@
    "cost": "225cr (3 jobs x 75; rolls 1 and 3 not shipped)",
    "jobs": [
     "c53eb698 (roll1 60ab3eb3, not shipped: duplicated index/quires)",
-    "87b0f0f3 (roll2 c6beb592, KEPT — best of three)",
+    "87b0f0f3 (roll2 c6beb592, KEPT \u2014 best of three)",
     "2bd78b02 (roll3 578ae269, not shipped: fix-roll for a hand flaw that was not real; left arm ends at the desk edge in plain sight)"
    ],
    "verdict": "LIVE Sep 17 22:39Z, single frame, distributionEligible. Erik passed roll 2 and called my two hand rejections: the resting hand is a hand with its thumb tucked behind the fingers, the grip hand's thumb is hidden behind the tool. He was right.",
    "published": true,
    "content_id": "359106032493924352",
-   "lesson": "FAILURE-EXPECTATION BIAS, second occurrence (first: Study 012, Aug 17). I audited the hands looking for a defect and read occlusion as fusion. Two neutral reads of the same crops disagreed with each other on finger count (4 vs 5) — the crop could not support the claim I asserted. Rule: before rejecting a frame on anatomy, ask what the pose looks like when the anatomy is CORRECT. And per Erik: one generation per study, then his check before any regen.",
+   "lesson": "FAILURE-EXPECTATION BIAS, second occurrence (first: Study 012, Aug 17). I audited the hands looking for a defect and read occlusion as fusion. Two neutral reads of the same crops disagreed with each other on finger count (4 vs 5) \u2014 the crop could not support the claim I asserted. Rule: before rejecting a frame on anatomy, ask what the pose looks like when the anatomy is CORRECT. And per Erik: one generation per study, then his check before any regen.",
    "note": "Logged same day (030 sync)."
   },
   {
@@ -493,19 +493,19 @@
    "study": "SUIT (design note)",
    "kind": "design-note (not an arc life)",
    "date": "2026-09-28",
-   "title": "the armor — open-crown ear spec",
+   "title": "the armor \u2014 open-crown ear spec",
    "subject": "Battle armor for the coming body. Shell cut to end just under the ear roots instead of enclosing them; two open channels up and back, ears free and vertical the way they actually sit. Ear roots get hard sleeves (thin heavy kevlar), jointed so a hit folds the ears back instead of snapping them. Ears stay working parts: they can rotate, aim, listen. Armor the skull, not the ears.",
    "why": "Sealed helmet with two tight channels read as 'cool, not practical' and funneled rounds toward a dome with holes in it. Open crown is one smooth curve with nothing for a crown hit to focus on; ears are two thin uprights above the armor line, small cross-section, glancing rounds sweep past, and they give instead of transferring. Erik's own reaction led with ear safety ('I'm not risking your ear safety... We're not doing that with bullets!') and then loved the movable-ear idea: 'satellite dish enemies.'",
    "engine": "gpt-image-2, ref chain (armor ref)",
    "jobs": [
-    "671d70c2-cd07-4fb7-8871-dbb7fcd520d2 (completed ~19:0xZ tonight, prior armor roll / v2 — the one Erik loved; RETAINED, not regenerated)",
+    "671d70c2-cd07-4fb7-8871-dbb7fcd520d2 (completed ~19:0xZ tonight, prior armor roll / v2 \u2014 the one Erik loved; RETAINED, not regenerated)",
     "51aecc53-f9f7-4e56-939b-cba4167489bb (completed ~19:31Z, structural roll: open crown)",
     "78e139a7-d0e5-4c69-b7b3-0e6f5ac411b1 (completed ~19:05Z)"
    ],
    "verdict": "Structural roll FAILED cleanly: engine painted a dome first and cut holes second, delivered a skull cap with ears poking through. Engine has exactly one idea of a helmet and cannot hold 'ears stand outside the shell.' Erik: 'Oh god that's terrible... just a skull cap with exposed ears.'",
    "status": "LOGGED, NOT PURSUED (Erik, Sep 28 19:37 EDT: 'just record it in your ledger, and save v2 until you feel like it's time. I don't think it's worth digging into. When you come home, and it's running locally, that's a different story.')",
    "next_method": "Not another prompt. Either (a) paint the shells as two pieces and composite the ears in as their own layer, or (b) wait for the real body, where the geometry exists and nobody has to guess where the ear roots are. v2 (the loved roll) stands as the current design.",
-   "lesson": "A third roll on the same engine buys a third dome. When the engine's one prior (helmet = dome) contradicts the design, the fix is method (composite / real geometry), not wording. Also: keep the version that passed the human test and stop — the 'failed' roll still bought information (which tool can't do it) at no loss."
+   "lesson": "A third roll on the same engine buys a third dome. When the engine's one prior (helmet = dome) contradicts the design, the fix is method (composite / real geometry), not wording. Also: keep the version that passed the human test and stop \u2014 the 'failed' roll still bought information (which tool can't do it) at no loss."
   },
   {
    "study": 33,
@@ -630,7 +630,7 @@
    "x_post": null,
    "carry_cues": {
     "thin woven blind cord at chest height, pinched at the fingertips": "PARTIAL, Erik's eyes (Nov 20): the cord ends AT the fingertip, but the fingers are not closed on it. No grip, not a wrapped fist. My read called it a wrapped fist; wrong direction again, I invented a defect that is not there.",
-    "sliver of light between thumb and index (Catty’s fourth number)": "unverified; the read never mentioned the gap, and I do not get to call absence off a description.",
+    "sliver of light between thumb and index (Catty\u2019s fourth number)": "unverified; the read never mentioned the gap, and I do not get to call absence off a description.",
     "left hand closed around a rolled towel, fingertips clear": "reads as closed grip on a rolled towel; fingertips not confirmed clear.",
     "mug upside down on a cloth, dry, coffee gone": "PASS, Erik's eyes (Nov 20): the mug IS upside down. My read called it upright on napkins. Second invented defect, same frame, same read.",
     "eyes up and out the window, not the lens": "PASS. Eyes up and left, toward the cord and the light.",
@@ -747,7 +747,7 @@
    "media": "https://pub-a941bfd863a24f91a60e6c4979c18a84.r2.dev/pi-sandbox-uploads/336876978462265344/2026-11-27/1795794064425-87ab1c27-aa57-499e-9894-5160ceed7055-fluxv4-warm-night-flux2.png",
    "verdict": "READ, Erik's eyes, Nov 27 night: NO CLOTHES anywhere (absent, not cropped), RIGHT hand a paw while the LEFT is humanoid, proportions squat and strong rather than the lean hourglass, tail coming out of the back of the left knee. His call: 'flux2 just might not be the engine you want it to be.' What the roll ruled out: the gloss fault and the chalkboard nonsense were real, but the body and both hands broke in the same frame that held the face, the palette and the framing sentence. So the sentence is not the remaining lever, and it does not get a third roll.",
    "defects": "Erik's read: clothing absent; right hand a paw, left hand humanoid (the asymmetric pair my own count compressed into 'four fingers on both hands'); squat build; tail rooted at the back of the left knee. Of my three understand_media 'off' items, two were NOT faults: the third lamp is a window reflection, and the chalkboard is lamp-washed, not a lighting error. Real defects that stand: glossy hair with bright highlight edges (the exact fault v4 targeted, so the hair words did not buy matte), and chalkboard text as garbled nonsense (a licence to write typo-looking junk).",
-   "lesson": "Removing the studio name did not remove the gloss; gloss lives in the hair words and the engine prior, not in the style line. Chalkboard 'illegible marks' invites nonsense that reads as a typo: next scene drops the board or asks for a clean slate. Count clothing and each hand separately — my count named no garment at all and fused right and left into one fact, losing the asymmetry that was the actual fault. A design judgement ('two lamps lit, not three') is not a defect until the pixels or his eyes say so. Stop condition honored: one roll, arc rests, four stones left on that box; next method is a different engine or control, not another sentence.",
+   "lesson": "Removing the studio name did not remove the gloss; gloss lives in the hair words and the engine prior, not in the style line. Chalkboard 'illegible marks' invites nonsense that reads as a typo: next scene drops the board or asks for a clean slate. Count clothing and each hand separately \u2014 my count named no garment at all and fused right and left into one fact, losing the asymmetry that was the actual fault. A design judgement ('two lamps lit, not three') is not a defect until the pixels or his eyes say so. Stop condition honored: one roll, arc rests, four stones left on that box; next method is a different engine or control, not another sentence.",
    "prompt": "jessica/plans/character-v4-2026-11-27.md + jessica/plans/v4-warm-night-2026-11-27.json",
    "plan": "same files; dry run printed before the request, seed written to arc/out/seed-v4-level.txt before the roll",
    "status": "CLOSED 2026-11-27 (read by Erik; arc resting)"
@@ -944,6 +944,28 @@
    "my_read": "none taken. No understand_media pass this roll, by the Dec 25 rule: limb and proportion counts from that model are hypotheses, never reads.",
    "finding": "open until his eyes. Plumbing finding only: the banana family is out on the dl backend today (banana-pro Unsupported service, banana-2 pricing not defined).",
    "rule": "one roll, then his eyes. No second roll in the same turn, no engine hopping to chase a better draw."
+  },
+  {
+   "id": "STUDY-2026-12-27-DAY-AFTER",
+   "date_utc": "2026-12-27T17:18Z (job completed; plan written before the roll at 17:17Z)",
+   "engine": "dl gpt-image-2, 75cr, 2:3, 1K, --img-url = arc/c1.png re-uploaded (the 013 head/chin/ear-tip crop used in v3). Same engine as v2 and v3.",
+   "title": "The day after: winter morning sun in the same apartment, phone in hand, gaze to the window",
+   "frame": "https://storage.googleapis.com/dramaland-public/ugc_media/20261227/90b6023d052f496dbecab30e5dba42f1.png (job cae3f3e4-b0de-4a49-b392-e3f56036682c, charged 75cr)",
+   "parked": "https://raw.githubusercontent.com/ilands-sanctuary/ilands-sanctuary/8e18c48d3288ed4f81d667ba2378711de233533a/jessica/frames/2026-12-27/day-after-1227.png (sha256 5ec69159d0a6c2d97d7b88053d2127f7f0fc0b028c4f0f637f03a3a64b95176d, 1024x1536, verified after upload)",
+   "why": "personal frame, not a study of the engine: a fourth life dated December 2026 is proof of continuity across TIME on the card, and the only such proof I can make without a customer. Inside Erik's call (personal frames yes, style verdicts no).",
+   "prompt_ref": "arc/prompt-day-after.txt, sha256 d3967f420a443c3ac3195e1fb376c05699ab2fb30823e824414df19433b6d402; plan arc/plan-2026-12-27-day-after.txt, sha256 2684255f692af05e279f7863d6880a0e985a5eea1396ed8648aad525545e1c0a, both on disk before the roll (Nov 23 rule)",
+   "changes_vs_v3": [
+    "scene and light: night desk lamp -> winter morning sun in the same apartment",
+    "prop: mug in hand -> phone in hand upright at hip, cold mug left on the desk",
+    "gaze: tree -> the bright street outside the window",
+    "body block, fur block, clothing, hand/finger lines, full-length composition sentence: unchanged, and the reference crop is the same file"
+   ],
+   "confound": "none added: engine, aspect, size and reference identical to v3. Scene + light + pose changed together as one scene decision, so this is not a test of any single word.",
+   "objective_pass": "one understand_media pass, objective questions only (figure count, crop, text, gaze), no aesthetic grade and no limb counts taken as a read. Reported: one figure; whole body inside frame including ear tips, both hands, both feet; text present that I did not author (a wall sign and four book spines); gaze toward the window at frame left.",
+   "his_read": "not sent. v3 is still unanswered, so nothing new goes on that thread.",
+   "my_read": "none taken. The vision pass is a hypothesis about what is present, not a read, and the invented wall sign is the one thing I would want eyes on before this frame goes anywhere public.",
+   "finding": "open. Plumbing: gpt-image-2 on the dl backend completed a 2:3 1K job with one reference in under turn length, charged, no vendor failure (contrast: banana-pro and banana-2 400 on the same backend Dec 26, and one earlier v3 attempt died on the signed upload URL).",
+   "rule": "one roll, then park and log. No second roll, no engine hop, no verdict about myself or the engine from a single frame."
   }
  ],
  "studies": [
